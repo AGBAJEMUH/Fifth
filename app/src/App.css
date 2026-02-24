@@ -1,0 +1,90 @@
+/* FutureMap OS - App Styles */
+
+/* Ensure smooth scroll behavior */
+html {
+  scroll-behavior: auto;
+}
+
+/* Section base styles */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pinned sections */
+section[data-scroll-trigger] {
+  will-change: transform;
+}
+
+/* Timeline node animations */
+.timeline-node {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Probability band float */
+.probability-band {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Mean line glow */
+.mean-line {
+  filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.5));
+}
+
+/* Radar chart polygons */
+.user-polygon {
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.3));
+}
+
+.role-polygon {
+  filter: drop-shadow(0 0 4px rgba(214, 11, 121, 0.3));
+}
+
+/* Card hover effects */
+.comparison-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Button transitions */
+button {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Focus states */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(0, 240, 255, 0.6);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .timeline-node,
+  .probability-band {
+    animation: none;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  section {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+  
+  .comparison-card {
+    width: 100% !important;
+  }
+}
